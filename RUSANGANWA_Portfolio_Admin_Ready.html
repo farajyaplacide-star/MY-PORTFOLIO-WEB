@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placide | Portfolio Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#8b0000;--red2:#b20d19;--gold:#d4af37;--ink:#191313;--muted:#746a6a;--line:#eadede;--paper:#fffafa;--dark:#090909}
+*{box-sizing:border-box}body{margin:0;background:#f5eeee;color:var(--ink);font:14px 'DM Sans',sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.shell{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.side{background:var(--dark);color:white;padding:28px 20px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.04em}.mark{width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:Georgia;font-size:18px}.side small{color:#bcaeae;line-height:1.6}.nav{display:grid;gap:8px}.nav button{border:0;text-align:left;padding:12px 14px;background:transparent;color:#e9dddd;border-radius:6px;font-weight:700}.nav button.active,.nav button:hover{background:#321010;color:var(--gold)}.side-foot{margin-top:auto;color:#a99494;font-size:11px}.main{min-width:0}.top{background:white;border-bottom:1px solid var(--line);padding:18px 30px;display:flex;justify-content:space-between;align-items:center;gap:15px;position:sticky;top:0;z-index:2}.top h1{font:700 25px 'Playfair Display',serif;margin:0}.top-actions{display:flex;gap:9px;align-items:center}.content{max-width:1120px;margin:28px auto;padding:0 28px 50px}.welcome{background:linear-gradient(120deg,#790009,#160707);color:white;border-radius:12px;padding:26px 30px;margin-bottom:22px}.welcome h2{font:700 27px 'Playfair Display',serif;margin:0 0 8px}.welcome p{margin:0;color:#f1dede}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:20px}.stat span{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.1em}.stat strong{display:block;font:700 25px 'Playfair Display',serif;margin-top:7px}.panel{margin-bottom:18px}.panel h3{font:700 20px 'Playfair Display',serif;margin:0 0 6px}.hint{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 17px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:800;color:#574747;text-transform:uppercase;letter-spacing:.07em}.field input,.field textarea{width:100%;border:1px solid #dfd0d0;border-radius:6px;padding:11px 12px;background:#fffdfd;color:var(--ink);outline:none}.field input:focus,.field textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #8b000012}.field textarea{min-height:90px;resize:vertical}.btn{border:0;border-radius:6px;padding:11px 16px;font-weight:800}.primary{background:var(--red);color:white}.secondary{background:#f3e8e8;color:var(--red)}.gold{background:var(--gold);color:#160f00}.danger{background:#fff0f0;color:#a00000}.status{font-size:12px;color:var(--muted);margin-left:8px}.status.ok{color:#137547}.status.err{color:#b00020}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#790009,#080808)}.login{width:min(430px,100%);background:white;border-radius:12px;padding:32px;box-shadow:0 25px 70px #0005}.login h1{font:700 29px 'Playfair Display',serif;margin:0 0 8px}.login p{color:var(--muted);line-height:1.6}.login .field{margin:15px 0}.login button{width:100%;margin-top:8px}.hidden{display:none!important}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}.json{font:12px/1.6 Consolas,monospace;min-height:280px}.notice{background:#fff8e5;border:1px solid #ecd99b;padding:13px 15px;border-radius:7px;color:#69551c;font-size:12px;line-height:1.6}.mobile-menu{display:none}
+@media(max-width:760px){.shell{grid-template-columns:1fr}.side{padding:15px 18px;gap:12px}.side .nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.side small,.side-foot{display:none}.top{padding:15px 18px}.content{padding:0 15px 35px;margin:18px auto}.stats{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.top h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div id="loginView" class="login-wrap">
+ <form class="login" id="loginForm">
+  <div class="brand"><span class="mark">RP</span><span>RUSANGANWA PLACIDE</span></div>
+  <h1 style="margin-top:24px">Admin sign in</h1>
+  <p>Sign in with the administrator account created in your Supabase project.</p>
+  <div class="field"><label>Email address</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="admin@example.com"></div>
+  <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></div>
+  <button class="btn primary" type="submit" id="loginButton">Sign in securely</button>
+  <p id="loginStatus" class="status" role="status"></p>
+ </form>
+</div>
+<div id="appView" class="shell hidden">
+ <aside class="side">
+  <div class="brand"><span class="mark">RP</span><span>PLACIDE ADMIN</span></div>
+  <small>Manage your portfolio content from one place. Changes are saved to your Supabase database.</small>
+  <nav class="nav">
+   <button class="active" data-tab="overview">Overview</button>
+   <button data-tab="profile">Profile & About</button>
+   <button data-tab="contact">Contact details</button>
+   <button data-tab="interests">Interests</button>
+   <button data-tab="advanced">Advanced editor</button>
+  </nav>
+  <div class="side-foot">RUSANGANWA PLACIDE<br>Portfolio management</div>
+ </aside>
+ <main class="main">
+  <header class="top"><h1 id="pageTitle">Dashboard overview</h1><div class="top-actions"><a class="btn secondary" href="RUSANGANWA_Portfolio_Connected.html" target="_blank">View website ↗</a><button class="btn primary" id="logoutBtn">Sign out</button></div></header>
+  <div class="content">
+   <section id="tab-overview" class="tab">
+    <div class="welcome"><h2>Welcome to your portfolio dashboard.</h2><p>Keep your professional profile accurate, current and ready to share.</p></div>
+    <div class="stats">
+     <div class="stat"><span>Content connection</span><strong id="connectionStat">Checking…</strong></div>
+     <div class="stat"><span>Last saved</span><strong id="savedStat">—</strong></div>
+     <div class="stat"><span>Signed in as</span><strong id="userStat" style="font-size:16px;overflow-wrap:anywhere">—</strong></div>
+    </div>
+    <div class="panel"><h3>Quick start</h3><p class="hint">Use the sections on the left to update your headline, biography, contact details and interests. After saving, refresh your public website to see the changes.</p><div class="toolbar"><button class="btn gold" data-go="profile">Edit profile</button><button class="btn secondary" data-go="contact">Update contact details</button></div></div>
+    <div class="notice"><b>Important:</b> This dashboard is protected by Supabase Authentication and Row Level Security. Create your own admin user, then add that user's ID to the <code>portfolio_admins</code> table using the SQL instructions supplied with this dashboard.</div>
+   </section>
+   <section id="tab-profile" class="tab hidden">
+    <div class="panel"><h3>Profile & About</h3><p class="hint">These fields update the matching text on your public portfolio.</p>
+     <div class="form-grid">
+      <div class="field full"><label>Professional headline</label><input id="heroSubtitle"></div>
+      <div class="field full"><label>Introduction on homepage</label><textarea id="heroIntro"></textarea></div>
+      <div class="field full"><label>About headline</label><input id="aboutHeadline"></div>
+      <div class="field full"><label>About paragraph 1</label><textarea id="aboutParagraph1"></textarea></div>
+      <div class="field full"><label>About paragraph 2</label><textarea id="aboutParagraph2"></textarea></div>
+     </div>
+     <div class="toolbar"><button class="btn primary" id="saveProfile">Save profile changes</button><span id="profileStatus" class="status"></span></div>
+    </div>
+   </section>
+   <section id="tab-contact" class="tab hidden">
+    <div class="panel"><h3>Contact details</h3><p class="hint">Keep your email, phone number and location up to date.</p>
+     <div class="form-grid">
+      <div class="field"><label>Email address</label><input id="email" type="email"></div>
+      <div class="field"><label>Phone / WhatsApp</label><input id="phone"></div>
+      <div class="field"><label>Location</label><input id="location"></div>
+      <div class="field full"><label>Contact section introduction</label><textarea id="contactIntro"></textarea></div>
+     </div>
+     <div class="toolbar"><button class="btn primary" id="saveContact">Save contact details</button><span id="contactStatus" class="status"></span></div>
+    </div>
+   </section>
+   <section id="tab-interests" class="tab hidden">
+    <div class="panel"><h3>Interests</h3><p class="hint">Enter one interest per line. Each line becomes a tag on the website.</p>
+     <div class="field"><label>Interest tags</label><textarea id="interests" style="min-height:220px"></textarea></div>
+     <div class="toolbar"><button class="btn primary" id="saveInterests">Save interests</button><span id="interestsStatus" class="status"></span></div>
+    </div>
+   </section>
+   <section id="tab-advanced" class="tab hidden">
+    <div class="panel"><h3>Advanced content editor</h3><p class="hint">Edit the complete content object as JSON. Keep the existing property names if you want the public website's connected fields to continue working. Invalid JSON will not be saved.</p>
+     <div class="field"><label>Portfolio content JSON</label><textarea id="jsonEditor" class="json" spellcheck="false"></textarea></div>
+     <div class="toolbar"><button class="btn primary" id="saveJson">Validate & save JSON</button><button class="btn secondary" id="reloadJson">Reload from database</button><span id="jsonStatus" class="status"></span></div>
+    </div>
+   </section>
+  </div>
+ </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://qnealkaszwbscjixwtny.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_n1akpaN5nFUbdCEOTClLBw_CJdoNwkL';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let currentContent = {};
+const defaults = {
+ heroSubtitle:'History & Heritage Graduate | Researcher | Digital Creator',
+ heroIntro:'I am passionate about research, digital innovation, youth empowerment, technology, communication, translation and problem-solving. I enjoy turning curiosity into ideas, learning through exploration and creating work with meaningful social impact.',
+ aboutHeadline:'A researcher, founder and digital creator interested in people, ideas, heritage and technology.',
+ aboutParagraph1:'I am a History and Heritage graduate from the University of Rwanda. My academic background has strengthened my interest in historical research, documentation, interpretation and the importance of preserving knowledge.',
+ aboutParagraph2:'Beyond my studies, I am passionate about digital innovation, youth empowerment, technology, communication, translation and problem-solving. I enjoy basketball, internet exploration, gaming, creativity and developing fresh ideas that can contribute positively to society.',
+ contactIntro:'For collaboration, ideas, research conversations or creative opportunities, feel free to reach out.',
+ email:'farajyaplacide@gmail.com', phone:'+250 792 495 327', location:'Kayonza, Rwanda',
+ interests:['Basketball','Technology','Internet Exploration','Gaming','Problem Solving','Youth Development','Digital Creativity','Communication','Research','Heritage & History']
+};
+const $ = id => document.getElementById(id);
+function status(id,msg,kind=''){const el=$(id);el.textContent=msg;el.className='status '+kind;}
+function showTab(tab){
+ document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));
+ $('tab-'+tab).classList.remove('hidden');
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));
+ const titles={overview:'Dashboard overview',profile:'Profile & About',contact:'Contact details',interests:'Interests',advanced:'Advanced editor'};
+ $('pageTitle').textContent=titles[tab]||'Dashboard';
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.go)));
+function fillForm(c){
+ $('heroSubtitle').value=c.heroSubtitle||'';
+ $('heroIntro').value=c.heroIntro||'';
+ $('aboutHeadline').value=c.aboutHeadline||'';
+ $('aboutParagraph1').value=c.aboutParagraph1||'';
+ $('aboutParagraph2').value=c.aboutParagraph2||'';
+ $('email').value=c.email||'';
+ $('phone').value=c.phone||'';
+ $('location').value=c.location||'';
+ $('contactIntro').value=c.contactIntro||'';
+ $('interests').value=Array.isArray(c.interests)?c.interests.join('\n'):'';
+ $('jsonEditor').value=JSON.stringify(c,null,2);
+}
+async function loadContent(){
+ const {data,error}=await db.from('portfolio_content').select('content,updated_at').eq('id','main').maybeSingle();
+ if(error) throw error;
+ currentContent={...defaults,...(data?.content||{})};
+ fillForm(currentContent);
+ $('connectionStat').textContent=data?'Connected':'Ready to initialize';
+ $('savedStat').textContent=data?.updated_at?new Date(data.updated_at).toLocaleDateString():'Not saved yet';
+}
+async function saveContent(next,statusId){
+ const merged={...currentContent,...next};
+ const {error}=await db.from('portfolio_content').upsert({id:'main',content:merged,updated_at:new Date().toISOString()},{onConflict:'id'});
+ if(error){status(statusId,error.message,'err');return;}
+ currentContent=merged;fillForm(currentContent);
+ $('connectionStat').textContent='Connected';
+ $('savedStat').textContent=new Date().toLocaleTimeString();
+ status(statusId,'Saved successfully. Refresh your public website to view changes.','ok');
+}
+async function checkAdmin(session){
+ if(!session){$('loginView').classList.remove('hidden');$('appView').classList.add('hidden');return;}
+ const {data,error}=await db.from('portfolio_admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
+ if(error||!data){
+   await db.auth.signOut();
+   $('loginStatus').textContent='This account is not registered as a portfolio administrator. Add its user ID to portfolio_admins in Supabase.';
+   $('loginView').classList.remove('hidden');$('appView').classList.add('hidden');return;
+ }
+ $('loginView').classList.add('hidden');$('appView').classList.remove('hidden');
+ $('userStat').textContent=session.user.email||'Admin';
+ try{await loadContent();}catch(e){status('profileStatus','Database setup needed: '+e.message,'err');$('connectionStat').textContent='Setup required';}
+}
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();$('loginButton').disabled=true;$('loginStatus').textContent='Signing in…';
+ const {data,error}=await db.auth.signInWithPassword({email:$('loginEmail').value,password:$('loginPassword').value});
+ $('loginButton').disabled=false;
+ if(error){$('loginStatus').textContent=error.message;return;}
+ await checkAdmin(data.session);
+});
+$('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();location.reload();});
+$('saveProfile').addEventListener('click',()=>saveContent({
+ heroSubtitle:$('heroSubtitle').value.trim(),heroIntro:$('heroIntro').value.trim(),
+ aboutHeadline:$('aboutHeadline').value.trim(),aboutParagraph1:$('aboutParagraph1').value.trim(),
+ aboutParagraph2:$('aboutParagraph2').value.trim()
+},'profileStatus'));
+$('saveContact').addEventListener('click',()=>saveContent({
+ email:$('email').value.trim(),phone:$('phone').value.trim(),location:$('location').value.trim(),
+ contactIntro:$('contactIntro').value.trim()
+},'contactStatus'));
+$('saveInterests').addEventListener('click',()=>saveContent({
+ interests:$('interests').value.split('\n').map(x=>x.trim()).filter(Boolean)
+},'interestsStatus'));
+$('saveJson').addEventListener('click',()=>{
+ try{const parsed=JSON.parse($('jsonEditor').value);if(!parsed||Array.isArray(parsed)||typeof parsed!=='object')throw new Error('The content must be a JSON object.');saveContent(parsed,'jsonStatus');}
+ catch(e){status('jsonStatus','Invalid JSON: '+e.message,'err');}
+});
+$('reloadJson').addEventListener('click',async()=>{try{await loadContent();status('jsonStatus','Reloaded from database.','ok');}catch(e){status('jsonStatus',e.message,'err');}});
+(async()=>{const {data}=await db.auth.getSession();await checkAdmin(data.session);db.auth.onAuthStateChange((_event,session)=>{if(!session){$('loginView').classList.remove('hidden');$('appView').classList.add('hidden');}});})();
+</script>
+</body></html>
